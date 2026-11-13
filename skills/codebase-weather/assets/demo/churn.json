@@ -1,0 +1,118 @@
+{
+  "weeks": [
+    "2026-10-19",
+    "2026-10-26",
+    "2026-11-02",
+    "2026-11-09"
+  ],
+  "regions": {
+    "search": {
+      "weekly": [
+        12,
+        10,
+        14,
+        11
+      ],
+      "last_commit_at": "2026-11-12T15:20:00Z"
+    },
+    "catalog": {
+      "weekly": [
+        9,
+        11,
+        8,
+        10
+      ],
+      "last_commit_at": "2026-11-13T10:05:00Z"
+    },
+    "cart": {
+      "weekly": [
+        14,
+        12,
+        15,
+        13
+      ],
+      "last_commit_at": "2026-11-12T18:40:00Z"
+    },
+    "notifications": {
+      "weekly": [
+        5,
+        6,
+        4,
+        6
+      ],
+      "last_commit_at": "2026-11-11T09:30:00Z"
+    },
+    "checkout": {
+      "weekly": [
+        18,
+        22,
+        26,
+        60
+      ],
+      "last_commit_at": "2026-11-13T16:55:00Z"
+    },
+    "payments": {
+      "weekly": [
+        8,
+        9,
+        7,
+        8
+      ],
+      "last_commit_at": "2026-11-10T13:15:00Z"
+    },
+    "accounts": {
+      "weekly": [
+        7,
+        8,
+        9,
+        10
+      ],
+      "last_commit_at": "2026-11-13T11:45:00Z"
+    },
+    "inventory": {
+      "weekly": [
+        6,
+        5,
+        7,
+        6
+      ],
+      "last_commit_at": "2026-11-12T08:10:00Z"
+    },
+    "recommend": {
+      "weekly": [
+        10,
+        12,
+        11,
+        69
+      ],
+      "last_commit_at": "2026-11-13T17:30:00Z"
+    },
+    "api-gateway": {
+      "weekly": [
+        4,
+        5,
+        3,
+        4
+      ],
+      "last_commit_at": "2026-11-09T14:00:00Z"
+    },
+    "shipping": {
+      "weekly": [
+        7,
+        6,
+        8,
+        7
+      ],
+      "last_commit_at": "2026-11-12T12:25:00Z"
+    },
+    "admin": {
+      "weekly": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "last_commit_at": "2026-07-12T10:00:00Z"
+    }
+  }
+}

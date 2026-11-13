@@ -1,0 +1,36 @@
+{
+  "subject": "Storefront monorepo",
+  "as_of": "2026-11-13T22:00:00Z",
+  "weeks": [
+    "2026-10-19",
+    "2026-10-26",
+    "2026-11-02",
+    "2026-11-09"
+  ],
+  "provenance": {
+    "regions": {
+      "source": "regions (demo)",
+      "fetched_at": "2026-11-13T22:00:00Z"
+    },
+    "churn": {
+      "source": "churn (demo)",
+      "fetched_at": "2026-11-13T22:00:00Z"
+    },
+    "tests": {
+      "source": "tests (demo)",
+      "fetched_at": "2026-11-13T22:00:00Z"
+    },
+    "coverage": {
+      "source": "coverage (demo)",
+      "fetched_at": "2026-11-13T22:00:00Z"
+    },
+    "incidents": {
+      "source": "incidents (demo)",
+      "fetched_at": "2026-11-13T22:00:00Z"
+    },
+    "dependencies": {
+      "source": "dependencies (demo)",
+      "fetched_at": "2026-11-13T22:00:00Z"
+    }
+  }
+}

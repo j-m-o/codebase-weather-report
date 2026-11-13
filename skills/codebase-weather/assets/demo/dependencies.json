@@ -1,0 +1,52 @@
+{
+  "regions": {
+    "search": {
+      "outdated": 1,
+      "major_behind": 0
+    },
+    "catalog": {
+      "outdated": 0,
+      "major_behind": 0
+    },
+    "cart": {
+      "outdated": 1,
+      "major_behind": 0
+    },
+    "notifications": {
+      "outdated": 0,
+      "major_behind": 0
+    },
+    "checkout": {
+      "outdated": 2,
+      "major_behind": 0
+    },
+    "payments": {
+      "outdated": 1,
+      "major_behind": 0
+    },
+    "accounts": {
+      "outdated": 0,
+      "major_behind": 0
+    },
+    "inventory": {
+      "outdated": 0,
+      "major_behind": 0
+    },
+    "recommend": {
+      "outdated": 1,
+      "major_behind": 0
+    },
+    "api-gateway": {
+      "outdated": 4,
+      "major_behind": 2
+    },
+    "shipping": {
+      "outdated": 0,
+      "major_behind": 0
+    },
+    "admin": {
+      "outdated": 2,
+      "major_behind": 0
+    }
+  }
+}

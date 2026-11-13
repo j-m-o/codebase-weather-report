@@ -1,0 +1,27 @@
+{
+  "name": "codebase-weather-report",
+  "version": "1.0.0",
+  "description": "The weather over your codebase, by fixed rules from real evidence.",
+  "type": "module",
+  "private": true,
+  "license": "UNLICENSED",
+  "author": "Jessica Mosley (https://github.com/j-m-o/)",
+  "bin": {
+    "codebase-weather": "skills/codebase-weather/scripts/cli.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json --noEmit",
+    "test": "node --test test/*.test.ts",
+    "demo": "node skills/codebase-weather/scripts/cli.js demo --out weather",
+    "validate": "node scripts/validate.ts",
+    "package": "node scripts/package.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "typescript": "^7.0.2"
+  }
+}

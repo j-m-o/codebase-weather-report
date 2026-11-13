@@ -1,0 +1,16 @@
+{
+  "incidents": [
+    {
+      "id": "INC-06",
+      "region": "checkout",
+      "opened_at": "2026-11-03T14:05:00Z",
+      "resolved_at": "2026-11-04T09:40:00Z"
+    },
+    {
+      "id": "INC-07",
+      "region": "checkout",
+      "opened_at": "2026-11-10T10:12:00Z",
+      "resolved_at": null
+    }
+  ]
+}

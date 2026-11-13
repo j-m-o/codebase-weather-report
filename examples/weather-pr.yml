@@ -1,0 +1,37 @@
+# Codebase Weather Report on every pull request.
+# Copy to .github/workflows/weather.yml in your repository.
+name: Codebase Weather Report
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+jobs:
+  weather:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # the full history, so churn and last commits are real
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Churn and frozen regions straight from git (one region per folder under services/).
+      - run: npx --yes github:j-m-o/codebase-weather-report collect --repo . --folders services --out weather-data
+
+      # Add your own tests.json, coverage.json, incidents.json and dependencies.json to weather-data here.
+      # Any you leave out simply show as "no reading".
+
+      - uses: j-m-o/codebase-weather-report@v1
+        with:
+          data-dir: weather-data
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: codebase-weather
+          path: weather/

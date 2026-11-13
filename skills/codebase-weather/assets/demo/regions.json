@@ -1,0 +1,76 @@
+{
+  "regions": [
+    {
+      "id": "search",
+      "paths": [
+        "services/search"
+      ]
+    },
+    {
+      "id": "catalog",
+      "paths": [
+        "services/catalog"
+      ]
+    },
+    {
+      "id": "cart",
+      "paths": [
+        "services/cart"
+      ]
+    },
+    {
+      "id": "notifications",
+      "paths": [
+        "services/notifications"
+      ]
+    },
+    {
+      "id": "checkout",
+      "paths": [
+        "services/checkout"
+      ]
+    },
+    {
+      "id": "payments",
+      "paths": [
+        "services/payments"
+      ]
+    },
+    {
+      "id": "accounts",
+      "paths": [
+        "services/accounts"
+      ]
+    },
+    {
+      "id": "inventory",
+      "paths": [
+        "services/inventory"
+      ]
+    },
+    {
+      "id": "recommend",
+      "paths": [
+        "services/recommend"
+      ]
+    },
+    {
+      "id": "api-gateway",
+      "paths": [
+        "services/api-gateway"
+      ]
+    },
+    {
+      "id": "shipping",
+      "paths": [
+        "services/shipping"
+      ]
+    },
+    {
+      "id": "admin",
+      "paths": [
+        "services/admin"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+node_modules/
+/weather/
+.DS_Store

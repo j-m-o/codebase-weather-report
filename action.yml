@@ -1,0 +1,19 @@
+name: Codebase Weather Report
+description: The weather over the parts of your codebase a pull request touches, posted as one advisory comment.
+author: Jessica Mosley
+branding:
+  icon: cloud-lightning
+  color: purple
+inputs:
+  data-dir:
+    description: Folder holding regions.json and any of churn, tests, coverage, incidents and dependencies JSON.
+    default: weather-data
+  out-dir:
+    description: Folder for weather.html, report.json and pr-comment.md (upload it as an artifact to keep the map).
+    default: weather
+  github-token:
+    description: Token used to read the pull request's files and post the comment.
+    default: ${{ github.token }}
+runs:
+  using: node24
+  main: skills/codebase-weather/scripts/action.js
