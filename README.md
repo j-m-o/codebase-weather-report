@@ -88,8 +88,8 @@ The rest of this series is standard-library Python. This one is TypeScript on pu
 
 ## Roadmap
 
-- **v1.1** More collectors: test results from GitHub Actions and mabl, coverage from lcov and Cobertura, incidents from your incident tool, outdated dependencies from `npm outdated`.
-- **v1.2** A weekly forecast posted to Slack, and the map as a GitHub Pages site that updates on every merge.
+- **v1.1** More collectors: test results from [GitHub Actions](https://github.com/features/actions) and [mabl](https://www.mabl.com), coverage from lcov and Cobertura, incidents from your incident tool, outdated dependencies from `npm outdated`.
+- **v1.2** A weekly forecast posted to [Slack](https://slack.com), and the map as a GitHub Pages site that updates on every merge.
 - **v2** WREL Weather: Clyde from [Release Radio](https://github.com/j-m-o/release-radio) reads the forecast on the air while the map lights up the region he is talking about. Bug Migration Forecast with the Bug Bestiary. Release City Weather.
 
 ## Related
