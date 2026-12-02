@@ -2,6 +2,8 @@
 // a rule that needs a missing source simply cannot fire: no guessing.
 // Codebase Weather Report, created by Jessica Mosley | LinkedIn: https://www.linkedin.com/in/jessmosley/ | GitHub: https://github.com/j-m-o/
 import { SEVERITY } from "./types.js";
+/** The version of the rules below. A promotion from calibration writes a rules file with the next version. */
+export const RULES_VERSION = "1.0";
 export const RULES = {
     /** Snow: no commits for this many days before the end of the week. */
     freezeDays: 90,
@@ -26,7 +28,8 @@ export function baseline(weekly, k) {
     return others.length ? others.reduce((s, x) => s + x, 0) / others.length : 0;
 }
 /** Every condition that fires for one region in week k, worst first. */
-export function conditionsFor(id, k, weeks, src, latest, asOf) {
+export function conditionsFor(id, k, weeks, src, latest, asOf, rules = RULES) {
+    const R = rules;
     const fired = [];
     const [ws, we] = weekBounds(weeks[k]);
     // The latest week is read as of the report date, not its last day.
@@ -42,24 +45,24 @@ export function conditionsFor(id, k, weeks, src, latest, asOf) {
     if (c) {
         const n = c.weekly[k] ?? 0;
         const base = baseline(c.weekly, k);
-        if (n >= RULES.heatMin && n >= RULES.heatRatio * Math.max(base, 1)) {
+        if (n >= R.heatMin && n >= R.heatRatio * Math.max(base, 1)) {
             fired.push({ condition: "heat", reason: `${plural(n, "commit")} against a usual ${Math.round(base)}` });
         }
     }
     const cov = src.coverage?.regions[id];
-    if (cov && cov[k] !== undefined && cov[k] < RULES.fogBelow)
+    if (cov && cov[k] !== undefined && cov[k] < R.fogBelow)
         fired.push({ condition: "fog", reason: `line coverage ${Math.round(cov[k] * 100)}%` });
     if (c) {
         const last = c.last_commit_at ? Date.parse(c.last_commit_at) : null;
         if (last === null)
             fired.push({ condition: "snow", reason: "no commits on record" });
-        else if (last <= ref && (ref - last) / DAY >= RULES.freezeDays) {
+        else if (last <= ref && (ref - last) / DAY >= R.freezeDays) {
             fired.push({ condition: "snow", reason: `no commits in ${Math.floor((ref - last) / DAY)} days` });
         }
     }
     // Dependencies are a snapshot of today, so wind only blows in the latest week.
     const d = src.dependencies?.regions[id];
-    if (latest && d && d.outdated >= RULES.windAt)
+    if (latest && d && d.outdated >= R.windAt)
         fired.push({ condition: "wind", reason: `${plural(d.outdated, "outdated dependency", "outdated dependencies")}` });
     if (t && (t.flaky[k] ?? 0) > 0)
         fired.push({ condition: "partly", reason: `${plural(t.flaky[k], "flaky test")}` });

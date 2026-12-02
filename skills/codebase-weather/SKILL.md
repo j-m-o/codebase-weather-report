@@ -1,6 +1,6 @@
 ---
 name: codebase-weather
-description: The weather over a codebase. Maps each region of a repository (a service, package or folder) to one of eight conditions by fixed rules over real evidence: thunderstorms for an open incident, rain for failing tests, a heat wave for a churn spike, fog for low coverage, snow for code nobody has touched in 90 days, wind for outdated dependencies, partly cloudy for flaky tests and sun for the rest. Outputs an interactive honeycomb weather map, a pull request comment and a JSON report, with the evidence behind every reading. Use for "where is the risk in this codebase?", a sprint review, a tech-debt conversation or a pull request check.
+description: The weather over a codebase. Maps each region of a repository (a service, package or folder) to one of eight conditions by fixed rules over real evidence: thunderstorms for an open incident, rain for failing tests, a heat wave for a churn spike, fog for low coverage, snow for code nobody has touched in 90 days, wind for outdated dependencies, partly cloudy for flaky tests and sun for the rest. Outputs an interactive honeycomb weather map, a pull request comment and a JSON report, with the evidence behind every reading. Then checks its own past warnings against what actually happened and proposes better rules for a human to approve. Use for "where is the risk in this codebase?", a sprint review, a tech-debt conversation, a pull request check, or "how often is the forecast right?".
 ---
 
 # Codebase Weather Report
@@ -48,6 +48,27 @@ Full table in `references/rules.md`. Worst first:
 
 Readings: temperature is 32 degrees plus one per commit this week, humidity is the share of flaky test files, visibility is line coverage and wind is one mph per outdated dependency.
 
+## Did the weather come true? (calibration)
+
+Replays the forecast over past weeks and checks each heat, fog, snow and wind warning against the trouble that followed. Full rules: `references/calibration.md`.
+
+```bash
+node scripts/cli.js calibrate-demo --out calibration                                     # 26 fictional weeks, four proposals judged
+node scripts/cli.js grade --data history --out calibration                               # verdicts and track.json
+node scripts/cli.js train-view --data history > train-view.json                          # what a proposer may see
+node scripts/cli.js judge --data history --proposals proposals.json --ledger ledger.jsonl --out calibration
+node scripts/cli.js promote --ledger ledger.jsonl --ids 1,4 --by "name of approver" --out weather-rules-1.1.json
+node scripts/cli.js forecast --data data --rules weather-rules-1.1.json --track calibration/track.json --out weather
+```
+
+When asked how often the forecast is right, or to tune it:
+
+1. **Gather history.** The same files as the weekly report, over as many weeks as you can (26 is good), plus `last_commit_by_week` in `churn.json` for snow. Then `outcomes.json`: incidents, escaped bugs and post-thaw breaks per region, each tagged with the conditions whose came-true rule it meets, each with a `ref` to its source. Never name people. Leave a tag off when the link is unclear.
+2. **Grade.** Show the verdicts and the track record by region. Say plainly when a condition is still learning.
+3. **Propose, if asked.** Read only `train-view` output. Never read the history folder or the verification page first; that spoils the hidden test. Up to five proposals, one rule each, with a reason from the weeks you saw.
+4. **Judge.** Present every result, rejected ones too. A rejection is the system working.
+5. **Stop.** Show the promote command and wait. Never run `promote` unless the user explicitly tells you to and names who approves it.
+
 ## Gathering (agents gather, rules decide)
 
 Only `regions.json` is required. Gather what you can into the files in `references/data-contract.md`:
@@ -60,3 +81,5 @@ Never write a condition, a reading or a trend yourself: the engine does. Record 
 ## Human in the loop
 
 The report is advisory. Show the map and The Record before sharing them anywhere, and end with "Draft, pending human review."
+
+The rules only change through a human promotion. The AI may propose; the guards decide which proposals pass; a person promotes them into a new rules file, and the ledger records who and why.

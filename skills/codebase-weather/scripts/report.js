@@ -2,7 +2,7 @@
 // region, the counts and the evidence behind every reading.
 // Codebase Weather Report, created by Jessica Mosley | LinkedIn: https://www.linkedin.com/in/jessmosley/ | GitHub: https://github.com/j-m-o/
 import { CONDITION_NAME, LEVEL, SEVERITY, SOURCES } from "./types.js";
-import { baseline, conditionsFor, trend } from "./rules.js";
+import { RULES, RULES_VERSION, baseline, conditionsFor, trend } from "./rules.js";
 const DAY = 86_400_000;
 const plural = (n, word, many = `${word}s`) => `${n} ${n === 1 ? word : many}`;
 const WEEKLY = ["churn", "tests", "coverage"];
@@ -33,7 +33,8 @@ function headline(c, r, reasons) {
     }
     return `${name}. ${reasons.join("; ")}.`;
 }
-export function buildReport(sources, problems = {}, asOfArg) {
+export function buildReport(sources, problems = {}, asOfArg, opts = {}) {
+    const R = opts.rules?.rules ?? RULES;
     if (!sources.regions) {
         throw new Error("regions.json is required: it says which paths make up each region of the map");
     }
@@ -55,7 +56,7 @@ export function buildReport(sources, problems = {}, asOfArg) {
     const missing = SOURCES.filter((s) => s !== "regions" && !src[s]);
     const regionList = sources.regions.regions;
     const regions = regionList.map(({ id, paths }) => {
-        const fired = conditionsFor(id, k, weeks, src, true, Date.parse(asOf));
+        const fired = conditionsFor(id, k, weeks, src, true, Date.parse(asOf), R);
         const condition = fired[0]?.condition ?? "sunny";
         const c = src.churn?.regions[id];
         const t = src.tests?.regions[id];
@@ -82,11 +83,11 @@ export function buildReport(sources, problems = {}, asOfArg) {
                 .map((i) => i.id),
         };
         const history = weeks.map((w, i) => {
-            const f = conditionsFor(id, i, weeks, src, i === k, Date.parse(asOf));
+            const f = conditionsFor(id, i, weeks, src, i === k, Date.parse(asOf), R);
             return { week: w, condition: f[0]?.condition ?? "sunny", reasons: f.map((x) => x.reason) };
         });
         // The trend leaves out snapshot-only readings (dependencies), which have no history to compare.
-        const tr = trend(weeks.map((_, i) => SEVERITY[conditionsFor(id, i, weeks, src, false)[0]?.condition ?? "sunny"]));
+        const tr = trend(weeks.map((_, i) => SEVERITY[conditionsFor(id, i, weeks, src, false, undefined, R)[0]?.condition ?? "sunny"]));
         const trendText = tr.direction === "steady" ? "Steady over the last four weeks."
             : `${tr.direction === "worsening" ? "Worsening" : "Improving"} for ${plural(tr.weeks, "week")}.`;
         const noReading = [];
@@ -105,6 +106,7 @@ export function buildReport(sources, problems = {}, asOfArg) {
             id, paths, condition, level: LEVEL[condition], reasons, readings, noReading, history,
             headline: headline(condition, readings, reasons),
             trend: { ...tr, text: trendText },
+            ...(opts.track?.[id] && Object.keys(opts.track[id]).length ? { track: opts.track[id] } : {}),
         };
     });
     const featured = [...regions].sort((a, b) => SEVERITY[b.condition] - SEVERITY[a.condition]
@@ -116,6 +118,7 @@ export function buildReport(sources, problems = {}, asOfArg) {
         counts: { warnings: count("warning"), advisories: count("advisory"), fair: count("fair") },
         missing, problems: probs, provenance: src.manifest?.provenance ?? {},
         review: { status: "pending_human_review", note: "Every reading comes from a fixed rule over the evidence listed with it." },
+        rulesVersion: opts.rules?.version ?? RULES_VERSION,
     };
 }
 /** Regions a change touches, by longest matching path prefix. */

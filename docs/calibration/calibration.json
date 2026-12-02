@@ -1,0 +1,306 @@
+{
+  "subject": "Storefront monorepo",
+  "gradedAt": "2026-11-13T22:00:00.000Z",
+  "rulesVersion": "1.0",
+  "rules": {
+    "freezeDays": 90,
+    "fogBelow": 0.5,
+    "windAt": 3,
+    "heatMin": 15,
+    "heatRatio": 2
+  },
+  "weeks": [
+    "2026-05-18",
+    "2026-05-25",
+    "2026-06-01",
+    "2026-06-08",
+    "2026-06-15",
+    "2026-06-22",
+    "2026-06-29",
+    "2026-07-06",
+    "2026-07-13",
+    "2026-07-20",
+    "2026-07-27",
+    "2026-08-03",
+    "2026-08-10",
+    "2026-08-17",
+    "2026-08-24",
+    "2026-08-31",
+    "2026-09-07",
+    "2026-09-14",
+    "2026-09-21",
+    "2026-09-28",
+    "2026-10-05",
+    "2026-10-12",
+    "2026-10-19",
+    "2026-10-26",
+    "2026-11-02",
+    "2026-11-09"
+  ],
+  "settledWeeks": 21,
+  "holdout": [
+    "2026-09-14",
+    "2026-09-21",
+    "2026-09-28",
+    "2026-10-05"
+  ],
+  "windowDays": 28,
+  "totals": {
+    "hit": 18,
+    "false_alarm": 11,
+    "miss": 4,
+    "unwarned": 4,
+    "calm": 709,
+    "no_reading": 264,
+    "pending": 238,
+    "correct": 727,
+    "wrong": 15
+  },
+  "conditions": [
+    {
+      "condition": "heat",
+      "counts": {
+        "hit": 6,
+        "false_alarm": 8,
+        "miss": 0,
+        "unwarned": 3,
+        "calm": 225,
+        "no_reading": 12,
+        "pending": 58,
+        "correct": 231,
+        "wrong": 8
+      },
+      "verdict": "noisy",
+      "guardian": false,
+      "countsMisses": false,
+      "weeksWithData": 25,
+      "cameTrueWhen": "An incident opens in that region",
+      "setting": "15+ commits and 2x a usual week",
+      "regions": {
+        "search": {
+          "hit": 1,
+          "warned": 2
+        },
+        "catalog": {
+          "hit": 0,
+          "warned": 1
+        },
+        "cart": {
+          "hit": 1,
+          "warned": 2
+        },
+        "checkout": {
+          "hit": 2,
+          "warned": 3
+        },
+        "payments": {
+          "hit": 1,
+          "warned": 1
+        },
+        "accounts": {
+          "hit": 0,
+          "warned": 1
+        },
+        "inventory": {
+          "hit": 0,
+          "warned": 1
+        },
+        "recommend": {
+          "hit": 1,
+          "warned": 2
+        },
+        "shipping": {
+          "hit": 0,
+          "warned": 1
+        }
+      },
+      "unseen": []
+    },
+    {
+      "condition": "fog",
+      "counts": {
+        "hit": 9,
+        "false_alarm": 2,
+        "miss": 4,
+        "unwarned": 0,
+        "calm": 237,
+        "no_reading": 0,
+        "pending": 60,
+        "correct": 246,
+        "wrong": 6
+      },
+      "verdict": "quiet",
+      "guardian": true,
+      "countsMisses": true,
+      "weeksWithData": 26,
+      "cameTrueWhen": "A bug escapes in that region: an incident, or tests failing that were not failing before",
+      "setting": "Line coverage below 50%",
+      "regions": {
+        "payments": {
+          "hit": 9,
+          "warned": 11
+        }
+      },
+      "unseen": []
+    },
+    {
+      "condition": "snow",
+      "counts": {
+        "hit": 3,
+        "false_alarm": 1,
+        "miss": 0,
+        "unwarned": 1,
+        "calm": 247,
+        "no_reading": 0,
+        "pending": 60,
+        "correct": 250,
+        "wrong": 1
+      },
+      "verdict": "trusted",
+      "guardian": false,
+      "countsMisses": false,
+      "weeksWithData": 26,
+      "cameTrueWhen": "The region breaks when someone finally changes it",
+      "setting": "No commits for 90 days",
+      "regions": {
+        "notifications": {
+          "hit": 1,
+          "warned": 1
+        },
+        "api-gateway": {
+          "hit": 2,
+          "warned": 2
+        },
+        "admin": {
+          "hit": 0,
+          "warned": 1
+        }
+      },
+      "unseen": []
+    },
+    {
+      "condition": "wind",
+      "counts": {
+        "hit": 0,
+        "false_alarm": 0,
+        "miss": 0,
+        "unwarned": 0,
+        "calm": 0,
+        "no_reading": 252,
+        "pending": 60,
+        "correct": 0,
+        "wrong": 0
+      },
+      "verdict": "learning",
+      "guardian": false,
+      "countsMisses": false,
+      "weeksWithData": 5,
+      "cameTrueWhen": "A dependency-related incident or failure in that region",
+      "setting": "3+ outdated dependencies",
+      "regions": {},
+      "unseen": []
+    }
+  ],
+  "events": {
+    "EV-01": {
+      "region": "checkout",
+      "at": "2026-07-01T14:00:00Z",
+      "summary": "Checkout outage after the promotions release",
+      "ref": "outcomes/checkout/2026-06-29"
+    },
+    "EV-02": {
+      "region": "search",
+      "at": "2026-07-30T14:00:00Z",
+      "summary": "Search results timed out under the new ranking",
+      "ref": "outcomes/search/2026-07-27"
+    },
+    "EV-03": {
+      "region": "payments",
+      "at": "2026-08-21T14:00:00Z",
+      "summary": "The escaped refund bug that charged partial refunds twice",
+      "ref": "outcomes/payments/2026-08-17"
+    },
+    "EV-04": {
+      "region": "recommend",
+      "at": "2026-09-02T14:00:00Z",
+      "summary": "Recommendations served stale stock",
+      "ref": "outcomes/recommend/2026-08-31"
+    },
+    "EV-05": {
+      "region": "cart",
+      "at": "2026-10-01T14:00:00Z",
+      "summary": "Cart totals dropped discounts",
+      "ref": "outcomes/cart/2026-09-28"
+    },
+    "EV-06": {
+      "region": "catalog",
+      "at": "2026-10-09T14:00:00Z",
+      "summary": "Catalog images failed to load",
+      "ref": "outcomes/catalog/2026-10-05"
+    },
+    "EV-07": {
+      "region": "checkout",
+      "at": "2026-11-04T14:00:00Z",
+      "summary": "INC-06: card payments declined",
+      "ref": "outcomes/checkout/2026-11-02"
+    },
+    "EV-08": {
+      "region": "checkout",
+      "at": "2026-11-12T14:00:00Z",
+      "summary": "INC-07: checkout errors after deploy",
+      "ref": "outcomes/checkout/2026-11-09"
+    },
+    "EV-09": {
+      "region": "payments",
+      "at": "2026-10-02T14:00:00Z",
+      "summary": "The escaped bug that rounded refund currency wrongly",
+      "ref": "outcomes/payments/2026-09-28"
+    },
+    "EV-10": {
+      "region": "accounts",
+      "at": "2026-08-05T14:00:00Z",
+      "summary": "The escaped bug that expired password reset emails early",
+      "ref": "outcomes/accounts/2026-08-03"
+    },
+    "EV-11": {
+      "region": "accounts",
+      "at": "2026-09-03T14:00:00Z",
+      "summary": "The escaped bug that duplicated saved addresses",
+      "ref": "outcomes/accounts/2026-08-31"
+    },
+    "EV-12": {
+      "region": "cart",
+      "at": "2026-07-10T14:00:00Z",
+      "summary": "The escaped bug that let the quantity field accept negatives",
+      "ref": "outcomes/cart/2026-07-06"
+    },
+    "EV-13": {
+      "region": "shipping",
+      "at": "2026-06-24T14:00:00Z",
+      "summary": "The escaped bug that put delivery estimates a day off",
+      "ref": "outcomes/shipping/2026-06-22"
+    },
+    "EV-14": {
+      "region": "api-gateway",
+      "at": "2026-07-02T14:00:00Z",
+      "summary": "Gateway routing broke on its first change in months",
+      "ref": "outcomes/api-gateway/2026-06-29"
+    },
+    "EV-15": {
+      "region": "notifications",
+      "at": "2026-07-31T14:00:00Z",
+      "summary": "Notification templates broke after the thaw",
+      "ref": "outcomes/notifications/2026-07-27"
+    },
+    "EV-16": {
+      "region": "inventory",
+      "at": "2026-06-17T14:00:00Z",
+      "summary": "Stock sync broke on the first change after a long freeze",
+      "ref": "outcomes/inventory/2026-06-15"
+    }
+  },
+  "review": {
+    "status": "pending_human_review",
+    "note": "Advisory. A human reviews the calibration before it is shared or acted on."
+  }
+}

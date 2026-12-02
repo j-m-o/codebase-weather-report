@@ -1,0 +1,33 @@
+{
+  "proposer": "AI proposer (Claude), reading the training weeks only",
+  "proposals": [
+    {
+      "id": 1,
+      "rule": "heatRatio",
+      "from": 2,
+      "to": 2.5,
+      "why": "Most heat warnings were busy weeks that passed quietly. Every one that came true was 3x a usual week or more."
+    },
+    {
+      "id": 2,
+      "rule": "fogBelow",
+      "from": 0.5,
+      "to": 0.4,
+      "why": "Payments has sat in fog for months. A warning that never lifts stops being heard; a lower line would save it for the worst regions."
+    },
+    {
+      "id": 3,
+      "rule": "freezeDays",
+      "from": 90,
+      "to": 75,
+      "why": "Every thawed region that broke had been frozen 75 days or more."
+    },
+    {
+      "id": 4,
+      "rule": "fogBelow",
+      "from": 0.5,
+      "to": 0.55,
+      "why": "Most of the bugs fog missed came out of regions sitting just above the line, at 52% to 57% coverage."
+    }
+  ]
+}

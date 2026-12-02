@@ -31,6 +31,16 @@ function readingCards(r) {
     ];
     return cards.map(([l, v, why]) => `<div class="stat"><div class="lbl">${l}</div><div class="val">${v}</div><div class="why">${esc(why)}</div></div>`).join("");
 }
+const TRACK_NAME = { heat: "Heat", fog: "Fog", snow: "Snow", wind: "Wind" };
+/** "Heat warnings here came true 3 of 4 times." From calibration, when a track record was given. */
+export function trackSentences(r) {
+    return Object.entries(r.track ?? {}).filter(([, t]) => t && t.warned)
+        .map(([k, t]) => `${TRACK_NAME[k]} warnings here came true ${t.hit} of ${t.warned} time${t.warned === 1 ? "" : "s"}.`);
+}
+function trackLine(r) {
+    const s = trackSentences(r);
+    return s.length ? `<p class="why"><b>Track record:</b> ${esc(s.join(" "))}</p>\n` : "";
+}
 function panel(r, featured) {
     const weeks = r.history.map((h) => `<div class="wk">${iconSvg(h.condition, 62, `${CONDITION_NAME[h.condition]}, week of ${shortDate(h.week)}`)}<span>${shortDate(h.week)}</span></div>`).join("");
     const also = r.reasons.slice(1);
@@ -45,7 +55,7 @@ function panel(r, featured) {
 <div class="stats">${readingCards(r)}</div>
 <div class="sub">The last ${r.history.length} weeks</div>
 <div class="weeks">${weeks}<p class="trend"><b>Trend:</b> ${esc(r.trend.text)}</p></div>
-<ul class="evidence">${evidence}</ul>
+${trackLine(r)}<ul class="evidence">${evidence}</ul>
 </section>`;
 }
 function hexMap(report) {

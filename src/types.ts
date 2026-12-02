@@ -45,11 +45,16 @@ export interface Manifest {
   provenance?: Record<string, { source: string; fetched_at?: string }>;
 }
 export interface RegionsFile { regions: { id: string; paths: string[] }[] }
-export interface ChurnFile { weeks: string[]; regions: Record<string, { weekly: number[]; last_commit_at: string | null }> }
+export interface ChurnFile {
+  weeks: string[];
+  /** last_commit_by_week: the last commit as of each week's end. Only calibration history needs it, to replay snow. */
+  regions: Record<string, { weekly: number[]; last_commit_at: string | null; last_commit_by_week?: (string | null)[] }>;
+}
 export interface TestsFile { weeks: string[]; regions: Record<string, { test_files: number; failing: number[]; flaky: number[] }> }
 export interface CoverageFile { weeks: string[]; regions: Record<string, number[]> }
 export interface IncidentsFile { incidents: { id: string; region: string; opened_at: string; resolved_at?: string | null }[] }
-export interface DependenciesFile { regions: Record<string, { outdated: number; major_behind?: number }> }
+/** weekly: outdated counts recorded in past weeks (null where none was recorded). Only calibration reads it, to grade wind. */
+export interface DependenciesFile { regions: Record<string, { outdated: number; major_behind?: number; weekly?: (number | null)[] }> }
 
 export interface Sources {
   manifest?: Manifest;
@@ -97,6 +102,8 @@ export interface RegionReport {
   noReading: SourceName[];
   history: WeekWeather[];
   trend: { direction: "worsening" | "improving" | "steady"; weeks: number; text: string };
+  /** How often this region's warnings came true, from calibration. Present only when a track record was given. */
+  track?: Partial<Record<"heat" | "fog" | "snow" | "wind", { hit: number; warned: number }>>;
 }
 
 export interface Report {
@@ -110,4 +117,6 @@ export interface Report {
   problems: Record<string, string[]>;
   provenance: Manifest["provenance"];
   review: { status: "pending_human_review"; note: string };
+  /** The version of the weather rules this report was read with. */
+  rulesVersion: string;
 }

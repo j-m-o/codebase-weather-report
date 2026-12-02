@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Did the weather come true? Storefront monorepo</title><style>:root { --navy:#1B2F5E; --soft:#3A4E7A; --sky:#DCEBF8; --paper:#F4F8FC; --purple:#8E7BC9; }
+* { box-sizing:border-box; }
+body { margin:0; background:#A9CBEB; color:var(--navy); font:16px/1.5 "Atkinson Hyperlegible", system-ui, sans-serif; }
+main { max-width:1360px; margin:28px auto; padding:30px 34px; background:var(--paper); border:4px solid var(--navy); border-radius:28px; }
+h1, h2, h3, .lbl, .chip, .big, b { font-family:Lexend, system-ui, sans-serif; }
+header { display:flex; justify-content:space-between; gap:20px; flex-wrap:wrap; align-items:flex-start; }
+h1 { font-size:40px; margin:0; line-height:1.1; }
+h1 span { color:var(--purple); }
+.subtitle { color:var(--soft); margin:4px 0 0; font-size:17px; }
+.chips { display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
+.chip { font-size:12px; font-weight:700; letter-spacing:.08em; padding:4px 12px; border:2px solid var(--navy); border-radius:999px; white-space:nowrap; }
+.lbl { font-size:12px; letter-spacing:.12em; color:var(--purple); font-weight:700; text-transform:uppercase; }
+.air { display:flex; gap:16px; align-items:center; background:var(--navy); color:var(--paper); border-radius:20px; padding:16px 22px; margin:22px 0; }
+.air .tile { flex:none; width:64px; height:64px; border-radius:16px; border:3px solid var(--paper); display:flex; align-items:center; justify-content:center; }
+.air .lbl { color:#F6B94B; letter-spacing:.16em; }
+.air q { font-family:Lexend, system-ui, sans-serif; font-size:20px; display:block; margin:2px 0; }
+.air p { margin:0; color:var(--sky); }
+.cards { display:grid; grid-template-columns:repeat(auto-fill, minmax(280px, 1fr)); gap:16px; }
+.card { background:#fff; border:3px solid var(--navy); border-radius:20px; padding:18px 20px; display:flex; flex-direction:column; gap:10px; }
+.head { display:flex; gap:14px; align-items:center; }
+.tile { flex:none; border:3px solid var(--navy); border-radius:18px; display:flex; align-items:center; justify-content:center; }
+.card h2 { font-size:24px; margin:0; }
+.why { font-size:14px; color:var(--soft); margin:0; }
+.big { font-size:34px; font-weight:700; }
+.bar { height:14px; border:2px solid var(--navy); border-radius:999px; background:var(--sky); overflow:hidden; }
+.bar span { display:block; height:100%; background:var(--navy); }
+.two { display:grid; grid-template-columns:minmax(0, 1.5fr) minmax(0, 1fr); gap:22px; margin-top:22px; }
+.scroll { overflow-x:auto; }
+table { width:100%; border-collapse:collapse; font-size:15px; }
+th, td { text-align:left; padding:8px 10px; border-bottom:2px solid var(--sky); }
+thead th { font-family:Lexend, system-ui, sans-serif; color:var(--purple); font-size:12px; letter-spacing:.1em; text-transform:uppercase; }
+td.num, th.num { text-align:right; }
+.pill { font-family:Lexend, system-ui, sans-serif; font-weight:700; border:2px solid var(--navy); border-radius:999px; padding:2px 10px; font-size:14px; white-space:nowrap; }
+.how { background:#fff; border:2px dashed var(--purple); border-radius:14px; padding:14px 18px; align-self:start; }
+.how ul { margin:8px 0 0; padding-left:18px; color:var(--soft); font-size:15px; }
+.props { display:grid; grid-template-columns:repeat(auto-fill, minmax(520px, 1fr)); gap:18px; margin-top:22px; }
+.guard { display:flex; gap:10px; align-items:flex-start; margin:7px 0; font-size:15px; }
+.guard svg { flex:none; margin-top:1px; }
+.mono { font-family:"JetBrains Mono", Menlo, Consolas, monospace; font-size:13.5px; }
+.move { background:var(--navy); color:var(--paper); border-radius:20px; padding:18px 22px; }
+.move .lbl { color:#F6B94B; }
+.cmd { background:#0F1E40; border:2px solid var(--sky); border-radius:12px; padding:12px 14px; white-space:pre-wrap; word-break:break-word; }
+footer { margin-top:20px; font-size:14px; color:var(--soft); }
+@media (max-width:900px) { main { margin:0; border-radius:0; padding:22px 18px; } .two { grid-template-columns:1fr; } .props { grid-template-columns:1fr; } }</style></head>
+<body><main>
+<header><div><h1>Did the weather <span>come true?</span></h1>
+<p class="subtitle">Storefront monorepo &middot; 26 weeks replayed from history, 21 settled &middot; each warning checked 28 days later &middot; rules 1.0</p></div>
+<div class="chips"><span class="chip" style="background:#7CCBB0;color:#1B2F5E;border-color:#1B2F5E">18 of 29 came true</span><span class="chip" style="background:#F6B94B;color:#1B2F5E;border-color:#1B2F5E">11 false alarms</span><span class="chip" style="background:#F4846B;color:#1B2F5E;border-color:#1B2F5E">4 missed</span><span class="chip" style="background:#fff;color:#3A4E7A;border-color:#3A4E7A">DRAFT · HUMAN REVIEW</span></div></header>
+<div class="air"><div class="tile" style="background:#F9C4A6"><svg width="46" height="46" viewBox="-40 -38 80 80" aria-hidden="true"><g transform="translate(0,0) scale(1)"><g stroke="#1B2F5E" stroke-width="3.5" stroke-linecap="round"><line x1="20.0" y1="-6.0" x2="27.0" y2="-6.0"/><line x1="14.1" y1="8.1" x2="19.1" y2="13.1"/><line x1="0.0" y1="14.0" x2="0.0" y2="21.0"/><line x1="-14.1" y1="8.1" x2="-19.1" y2="13.1"/><line x1="-20.0" y1="-6.0" x2="-27.0" y2="-6.0"/><line x1="-14.1" y1="-20.1" x2="-19.1" y2="-25.1"/><line x1="-0.0" y1="-26.0" x2="-0.0" y2="-33.0"/><line x1="14.1" y1="-20.1" x2="19.1" y2="-25.1"/></g><circle cx="0" cy="-6" r="15" fill="#F4846B" stroke="#1B2F5E" stroke-width="3.5"/><path d="M-14 26 q4 -4 0 -8 q-4 -4 0 -8" fill="none" stroke="#F4846B" stroke-width="3.5" stroke-linecap="round"/><path d="M0 26 q4 -4 0 -8 q-4 -4 0 -8" fill="none" stroke="#F4846B" stroke-width="3.5" stroke-linecap="round"/><path d="M14 26 q4 -4 0 -8 q-4 -4 0 -8" fill="none" stroke="#F4846B" stroke-width="3.5" stroke-linecap="round"/></g></svg></div>
+<div><div class="lbl">On the air at WREL</div><q>A heat warning for Checkout. Heat warnings here have come true two times in three.</q><p>Clyde can read each warning with its own track record, for that region, from this page.</p></div></div>
+<div class="cards"><section class="card" aria-label="Heat wave">
+<div class="head"><div class="tile" style="width:76px;height:76px;background:#F9C4A6"><svg width="56" height="56" viewBox="-40 -38 80 80" role="img" aria-label="Heat wave"><g transform="translate(0,0) scale(1)"><g stroke="#1B2F5E" stroke-width="3.5" stroke-linecap="round"><line x1="20.0" y1="-6.0" x2="27.0" y2="-6.0"/><line x1="14.1" y1="8.1" x2="19.1" y2="13.1"/><line x1="0.0" y1="14.0" x2="0.0" y2="21.0"/><line x1="-14.1" y1="8.1" x2="-19.1" y2="13.1"/><line x1="-20.0" y1="-6.0" x2="-27.0" y2="-6.0"/><line x1="-14.1" y1="-20.1" x2="-19.1" y2="-25.1"/><line x1="-0.0" y1="-26.0" x2="-0.0" y2="-33.0"/><line x1="14.1" y1="-20.1" x2="19.1" y2="-25.1"/></g><circle cx="0" cy="-6" r="15" fill="#F4846B" stroke="#1B2F5E" stroke-width="3.5"/><path d="M-14 26 q4 -4 0 -8 q-4 -4 0 -8" fill="none" stroke="#F4846B" stroke-width="3.5" stroke-linecap="round"/><path d="M0 26 q4 -4 0 -8 q-4 -4 0 -8" fill="none" stroke="#F4846B" stroke-width="3.5" stroke-linecap="round"/><path d="M14 26 q4 -4 0 -8 q-4 -4 0 -8" fill="none" stroke="#F4846B" stroke-width="3.5" stroke-linecap="round"/></g></svg></div>
+<div style="display:flex;flex-direction:column;gap:6px"><h2>Heat wave</h2><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip" style="background:#F6B94B;color:#1B2F5E;border-color:#1B2F5E">TOO NOISY</span></div></div></div>
+<p class="why">Warns at: 15+ commits and 2x a usual week</p>
+<div><span class="big">6 of 14</span> <span class="why" style="display:inline">warnings came true</span></div>
+<div class="bar" role="img" aria-label="43% of warnings came true"><span style="width:43%"></span></div>
+<p style="margin:0;font-size:14px"><b>8 false alarms</b> &middot; misses not graded</p>
+<p class="why" style="font-style:italic">Fewer than half of its warnings came true. Came true when: an incident opens in that region.</p>
+</section><section class="card" aria-label="Fog">
+<div class="head"><div class="tile" style="width:76px;height:76px;background:#C9D3E6"><svg width="56" height="56" viewBox="-40 -38 80 80" role="img" aria-label="Fog"><g transform="translate(0,0) scale(1)"><path transform="translate(0,-6) scale(0.8)" d="M-26 14 H26 A14 14 0 0 0 24 -14 A20 20 0 0 0 -12 -18 A16 16 0 0 0 -26 14 Z" fill="#FFFFFF" stroke="#1B2F5E" stroke-width="4.4" stroke-linejoin="round"/><line x1="-28" y1="18" x2="20" y2="18" stroke="#1B2F5E" stroke-width="3.5" stroke-linecap="round"/><line x1="-18" y1="27" x2="30" y2="27" stroke="#1B2F5E" stroke-width="3.5" stroke-linecap="round"/></g></svg></div>
+<div style="display:flex;flex-direction:column;gap:6px"><h2>Fog</h2><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip" style="background:#F4846B;color:#1B2F5E;border-color:#1B2F5E">TOO QUIET</span><span class="chip" style="background:#fff;color:#8E7BC9;border-color:#8E7BC9">GUARDIAN</span></div></div></div>
+<p class="why">Warns at: Line coverage below 50%</p>
+<div><span class="big">9 of 11</span> <span class="why" style="display:inline">warnings came true</span></div>
+<div class="bar" role="img" aria-label="82% of warnings came true"><span style="width:82%"></span></div>
+<p style="margin:0;font-size:14px"><b>2 false alarms</b> &middot; 4 missed</p>
+<p class="why" style="font-style:italic">Too many escaped bugs came out of clear skies. Came true when: a bug escapes in that region: an incident, or tests failing that were not failing before.</p>
+</section><section class="card" aria-label="Snow">
+<div class="head"><div class="tile" style="width:76px;height:76px;background:#FFFFFF"><svg width="56" height="56" viewBox="-40 -38 80 80" role="img" aria-label="Snow"><g transform="translate(0,0) scale(1)"><line x1="-18.0" y1="0.0" x2="18.0" y2="0.0" stroke="#5B93CF" stroke-width="4" stroke-linecap="round"/><line x1="-9.0" y1="-15.6" x2="9.0" y2="15.6" stroke="#5B93CF" stroke-width="4" stroke-linecap="round"/><line x1="9.0" y1="-15.6" x2="-9.0" y2="15.6" stroke="#5B93CF" stroke-width="4" stroke-linecap="round"/><circle r="5" fill="#FFFFFF" stroke="#1B2F5E" stroke-width="3"/></g></svg></div>
+<div style="display:flex;flex-direction:column;gap:6px"><h2>Snow</h2><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip" style="background:#7CCBB0;color:#1B2F5E;border-color:#1B2F5E">TRUSTED</span></div></div></div>
+<p class="why">Warns at: No commits for 90 days</p>
+<div><span class="big">3 of 4</span> <span class="why" style="display:inline">warnings came true</span></div>
+<div class="bar" role="img" aria-label="75% of warnings came true"><span style="width:75%"></span></div>
+<p style="margin:0;font-size:14px"><b>1 false alarm</b> &middot; misses not graded</p>
+<p class="why" style="font-style:italic">Its warnings usually come true. Came true when: the region breaks when someone finally changes it.</p>
+</section><section class="card" aria-label="Windy">
+<div class="head"><div class="tile" style="width:76px;height:76px;background:#CDEBDF"><svg width="56" height="56" viewBox="-40 -38 80 80" role="img" aria-label="Windy"><g transform="translate(0,0) scale(1)"><path d="M-24 -6 H14 a7 7 0 1 0 -7 -7" fill="none" stroke="#1B2F5E" stroke-width="3.5" stroke-linecap="round"/><path d="M-24 6 H20 a7 7 0 1 0 -7 -7" fill="none" stroke="#1B2F5E" stroke-width="3.5" stroke-linecap="round"/><path d="M-24 18 H6 a7 7 0 1 0 -7 -7" fill="none" stroke="#1B2F5E" stroke-width="3.5" stroke-linecap="round"/></g></svg></div>
+<div style="display:flex;flex-direction:column;gap:6px"><h2>Windy</h2><div style="display:flex;gap:6px;flex-wrap:wrap"><span class="chip" style="background:#fff;color:#3A4E7A;border-color:#1B2F5E">STILL LEARNING</span></div></div></div>
+<p class="why">Warns at: 3+ outdated dependencies</p>
+<div><span class="big" style="font-size:24px">No settled warnings yet</span></div>
+<div class="bar" role="img" aria-label="0% of warnings came true"><span style="width:0%"></span></div>
+
+<p class="why" style="font-style:italic">Only 5 weeks recorded; needs 8. Came true when: a dependency-related incident or failure in that region.</p>
+</section></div>
+<div class="two"><div><div class="lbl">Track record by region</div><div class="scroll"><table><thead><tr><th scope="col">Region</th><th scope="col">Heat wave</th><th scope="col">Fog</th><th scope="col">Snow</th><th scope="col">Windy</th></tr></thead>
+<tbody><tr><th scope="row"><b>accounts</b></th><td><span class="pill" style="background:#F4846B">0 of 1</span></td><td style="color:#3A4E7A">no warnings</td><td style="color:#3A4E7A">no warnings</td><td style="color:#3A4E7A">no warnings</td></tr><tr><th scope="row"><b>admin</b></th><td style="color:#3A4E7A">no warnings</td><td style="color:#3A4E7A">no warnings</td><td><span class="pill" style="background:#F4846B">0 of 1</span></td><td style="color:#3A4E7A">no warnings</td></tr><tr><th scope="row"><b>api-gateway</b></th><td style="color:#3A4E7A">no warnings</td><td style="color:#3A4E7A">no warnings</td><td><span class="pill" style="background:#7CCBB0">2 of 2</span></td><td style="color:#3A4E7A">no warnings</td></tr><tr><th scope="row"><b>cart</b></th><td><span class="pill" style="background:#F6B94B">1 of 2</span></td><td style="color:#3A4E7A">no warnings</td><td style="color:#3A4E7A">no warnings</td><td style="color:#3A4E7A">no warnings</td></tr><tr><th scope="row"><b>catalog</b></th><td><span class="pill" style="background:#F4846B">0 of 1</span></td><td style="color:#3A4E7A">no warnings</td><td style="color:#3A4E7A">no warnings</td><td style="color:#3A4E7A">no warnings</td></tr><tr><th scope="row"><b>checkout</b></th><td><span class="pill" style="background:#7CCBB0">2 of 3</span></td><td style="color:#3A4E7A">no warnings</td><td style="color:#3A4E7A">no warnings</td><td style="color:#3A4E7A">no warnings</td></tr><tr><th scope="row"><b>inventory</b></th><td><span class="pill" style="background:#F4846B">0 of 1</span></td><td style="color:#3A4E7A">no warnings</td><td style="color:#3A4E7A">no warnings</td><td style="color:#3A4E7A">no warnings</td></tr><tr><th scope="row"><b>notifications</b></th><td style="color:#3A4E7A">no warnings</td><td style="color:#3A4E7A">no warnings</td><td><span class="pill" style="background:#7CCBB0">1 of 1</span></td><td style="color:#3A4E7A">no warnings</td></tr><tr><th scope="row"><b>payments</b></th><td><span class="pill" style="background:#7CCBB0">1 of 1</span></td><td><span class="pill" style="background:#7CCBB0">9 of 11</span></td><td style="color:#3A4E7A">no warnings</td><td style="color:#3A4E7A">no warnings</td></tr><tr><th scope="row"><b>recommend</b></th><td><span class="pill" style="background:#F6B94B">1 of 2</span></td><td style="color:#3A4E7A">no warnings</td><td style="color:#3A4E7A">no warnings</td><td style="color:#3A4E7A">no warnings</td></tr><tr><th scope="row"><b>search</b></th><td><span class="pill" style="background:#F6B94B">1 of 2</span></td><td style="color:#3A4E7A">no warnings</td><td style="color:#3A4E7A">no warnings</td><td style="color:#3A4E7A">no warnings</td></tr><tr><th scope="row"><b>shipping</b></th><td><span class="pill" style="background:#F4846B">0 of 1</span></td><td style="color:#3A4E7A">no warnings</td><td style="color:#3A4E7A">no warnings</td><td style="color:#3A4E7A">no warnings</td></tr></tbody></table></div></div>
+<div class="how"><div class="lbl">How it is graded</div><ul>
+<li>A warning came true if its trouble reached that region during its week or within 28 days after.</li>
+<li>Fog is also graded on what it missed: escaped bugs are its whole job. Fog is a guardian, so it may never be tuned to miss more.</li>
+<li>Heat, snow and wind are graded only on their warnings. Incidents have many causes; a quiet heat gauge is not a miss.</li>
+<li>Storm and rain are not graded: they report what is happening, not what will.</li>
+<li>Weeks still inside their 28 days are pending, not counted. Graded Nov 13, 2026.</li></ul></div></div>
+<footer>Advisory only: a person decides what it means. Codebase Weather Report by Jessica Mosley.</footer>
+</main></body></html>

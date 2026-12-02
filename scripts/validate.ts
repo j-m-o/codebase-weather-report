@@ -6,6 +6,7 @@ import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { dirname, extname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadSources } from "../src/contract.ts";
+import { checkOutcomes } from "../src/calibrate.ts";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const SKILL = join(ROOT, "skills", "codebase-weather");
@@ -18,6 +19,11 @@ if ((/^description: (.*)$/m.exec(front)?.[1] ?? "").length < 40) errors.push("SK
 
 const { problems } = loadSources(join(SKILL, "assets", "demo"));
 for (const [k, v] of Object.entries(problems)) errors.push(`demo ${k}.json: ${v.join("; ")}`);
+
+const cal = loadSources(join(SKILL, "assets", "calibration-demo"));
+for (const [k, v] of Object.entries(cal.problems)) errors.push(`calibration-demo ${k}.json: ${v.join("; ")}`);
+const outcomes = JSON.parse(readFileSync(join(SKILL, "assets", "calibration-demo", "outcomes.json"), "utf8"));
+for (const p of checkOutcomes(outcomes)) errors.push(`calibration-demo outcomes.json: ${p}`);
 
 for (const f of readdirSync(join(ROOT, "src"))) {
   const js = join(SKILL, "scripts", f.replace(/\.ts$/, ".js"));
@@ -44,4 +50,4 @@ if (errors.length) {
   console.log("FAILED\n" + errors.map((e) => `  - ${e}`).join("\n"));
   process.exit(1);
 }
-console.log("OK: skill metadata, demo data contract, JSON, compiled scripts, network only in the Action, no em dashes");
+console.log("OK: skill metadata, demo and calibration data contracts, JSON, compiled scripts, network only in the Action, no em dashes");

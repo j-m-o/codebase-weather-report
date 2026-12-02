@@ -1,6 +1,6 @@
 {
   "name": "codebase-weather-report",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "The weather over your codebase, by fixed rules from real evidence.",
   "type": "module",
   "private": true,
@@ -17,6 +17,7 @@
     "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.test.json --noEmit",
     "test": "node --test test/*.test.ts",
     "demo": "node skills/codebase-weather/scripts/cli.js demo --out weather",
+    "calibrate": "node skills/codebase-weather/scripts/cli.js calibrate-demo --out calibration",
     "validate": "node scripts/validate.ts",
     "package": "node scripts/package.ts"
   },

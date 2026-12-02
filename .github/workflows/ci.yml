@@ -30,6 +30,10 @@ jobs:
         run: npm test
       - name: Demo
         run: npm run demo
+      - name: Calibration demo (grade, judge, ledger)
+        run: |
+          node skills/codebase-weather/scripts/cli.js calibrate-demo --out calibration
+          node skills/codebase-weather/scripts/cli.js verify --ledger calibration/ledger.jsonl
       - name: Package the skill
         run: npm run package
       - uses: actions/upload-artifact@v4
@@ -39,3 +43,4 @@ jobs:
           path: |
             dist/codebase-weather.zip
             weather/
+            calibration/

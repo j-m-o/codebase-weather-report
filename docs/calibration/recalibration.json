@@ -1,0 +1,359 @@
+{
+  "rulesVersion": "1.0",
+  "gradedAt": "2026-11-13T22:00:00.000Z",
+  "proposer": "AI proposer (Claude), reading the training weeks only",
+  "status": "AWAITING_HUMAN_PROMOTION",
+  "rule": "The AI may propose. The rules decide. Only a human promotes.",
+  "results": [
+    {
+      "id": 1,
+      "rule": "heatRatio",
+      "condition": "heat",
+      "from": 2,
+      "to": 2.5,
+      "why": "Most heat warnings were busy weeks that passed quietly. Every one that came true was 3x a usual week or more.",
+      "decision": "passed",
+      "failed": [],
+      "before": {
+        "train": {
+          "hit": 5,
+          "false_alarm": 8,
+          "miss": 0,
+          "unwarned": 2,
+          "calm": 179,
+          "no_reading": 12,
+          "pending": 58,
+          "correct": 184,
+          "wrong": 8
+        },
+        "holdout": {
+          "hit": 1,
+          "false_alarm": 0,
+          "miss": 0,
+          "unwarned": 1,
+          "calm": 46,
+          "no_reading": 0,
+          "pending": 0,
+          "correct": 47,
+          "wrong": 0
+        },
+        "all": {
+          "hit": 6,
+          "false_alarm": 8,
+          "miss": 0,
+          "unwarned": 3,
+          "calm": 225,
+          "no_reading": 12,
+          "pending": 58,
+          "correct": 231,
+          "wrong": 8
+        }
+      },
+      "after": {
+        "train": {
+          "hit": 5,
+          "false_alarm": 1,
+          "miss": 0,
+          "unwarned": 2,
+          "calm": 186,
+          "no_reading": 12,
+          "pending": 58,
+          "correct": 191,
+          "wrong": 1
+        },
+        "holdout": {
+          "hit": 1,
+          "false_alarm": 0,
+          "miss": 0,
+          "unwarned": 1,
+          "calm": 46,
+          "no_reading": 0,
+          "pending": 0,
+          "correct": 47,
+          "wrong": 0
+        },
+        "all": {
+          "hit": 6,
+          "false_alarm": 1,
+          "miss": 0,
+          "unwarned": 3,
+          "calm": 232,
+          "no_reading": 12,
+          "pending": 58,
+          "correct": 238,
+          "wrong": 1
+        }
+      },
+      "trainWeeks": 17,
+      "holdoutWeeks": 4,
+      "regionCount": 12
+    },
+    {
+      "id": 2,
+      "rule": "fogBelow",
+      "condition": "fog",
+      "from": 0.5,
+      "to": 0.4,
+      "why": "Payments has sat in fog for months. A warning that never lifts stops being heard; a lower line would save it for the worst regions.",
+      "decision": "rejected",
+      "failed": [
+        {
+          "guard": "guardian",
+          "detail": "A guardian condition may never miss more to look tidier: it would have stayed silent before the escaped refund bug that charged partial refunds twice in payments on August 21"
+        },
+        {
+          "guard": "regression",
+          "detail": "1 region-week read right before is read wrong now"
+        },
+        {
+          "guard": "no_gain",
+          "detail": "No region-week is read better"
+        }
+      ],
+      "before": {
+        "train": {
+          "hit": 6,
+          "false_alarm": 1,
+          "miss": 4,
+          "unwarned": 0,
+          "calm": 193,
+          "no_reading": 0,
+          "pending": 60,
+          "correct": 199,
+          "wrong": 5
+        },
+        "holdout": {
+          "hit": 3,
+          "false_alarm": 1,
+          "miss": 0,
+          "unwarned": 0,
+          "calm": 44,
+          "no_reading": 0,
+          "pending": 0,
+          "correct": 47,
+          "wrong": 1
+        },
+        "all": {
+          "hit": 9,
+          "false_alarm": 2,
+          "miss": 4,
+          "unwarned": 0,
+          "calm": 237,
+          "no_reading": 0,
+          "pending": 60,
+          "correct": 246,
+          "wrong": 6
+        }
+      },
+      "after": {
+        "train": {
+          "hit": 0,
+          "false_alarm": 0,
+          "miss": 5,
+          "unwarned": 0,
+          "calm": 199,
+          "no_reading": 0,
+          "pending": 60,
+          "correct": 199,
+          "wrong": 5
+        },
+        "holdout": {
+          "hit": 0,
+          "false_alarm": 0,
+          "miss": 1,
+          "unwarned": 0,
+          "calm": 47,
+          "no_reading": 0,
+          "pending": 0,
+          "correct": 47,
+          "wrong": 1
+        },
+        "all": {
+          "hit": 0,
+          "false_alarm": 0,
+          "miss": 6,
+          "unwarned": 0,
+          "calm": 246,
+          "no_reading": 0,
+          "pending": 60,
+          "correct": 246,
+          "wrong": 6
+        }
+      },
+      "trainWeeks": 17,
+      "holdoutWeeks": 4,
+      "regionCount": 12
+    },
+    {
+      "id": 3,
+      "rule": "freezeDays",
+      "condition": "snow",
+      "from": 90,
+      "to": 75,
+      "why": "Every thawed region that broke had been frozen 75 days or more.",
+      "decision": "rejected",
+      "failed": [
+        {
+          "guard": "holdout",
+          "detail": "The hidden weeks fell from 47 right to 45: it fits the past, not the future"
+        }
+      ],
+      "before": {
+        "train": {
+          "hit": 3,
+          "false_alarm": 0,
+          "miss": 0,
+          "unwarned": 1,
+          "calm": 200,
+          "no_reading": 0,
+          "pending": 60,
+          "correct": 203,
+          "wrong": 0
+        },
+        "holdout": {
+          "hit": 0,
+          "false_alarm": 1,
+          "miss": 0,
+          "unwarned": 0,
+          "calm": 47,
+          "no_reading": 0,
+          "pending": 0,
+          "correct": 47,
+          "wrong": 1
+        },
+        "all": {
+          "hit": 3,
+          "false_alarm": 1,
+          "miss": 0,
+          "unwarned": 1,
+          "calm": 247,
+          "no_reading": 0,
+          "pending": 60,
+          "correct": 250,
+          "wrong": 1
+        }
+      },
+      "after": {
+        "train": {
+          "hit": 8,
+          "false_alarm": 0,
+          "miss": 0,
+          "unwarned": 0,
+          "calm": 196,
+          "no_reading": 0,
+          "pending": 60,
+          "correct": 204,
+          "wrong": 0
+        },
+        "holdout": {
+          "hit": 0,
+          "false_alarm": 3,
+          "miss": 0,
+          "unwarned": 0,
+          "calm": 45,
+          "no_reading": 0,
+          "pending": 0,
+          "correct": 45,
+          "wrong": 3
+        },
+        "all": {
+          "hit": 8,
+          "false_alarm": 3,
+          "miss": 0,
+          "unwarned": 0,
+          "calm": 241,
+          "no_reading": 0,
+          "pending": 60,
+          "correct": 249,
+          "wrong": 3
+        }
+      },
+      "trainWeeks": 17,
+      "holdoutWeeks": 4,
+      "regionCount": 12
+    },
+    {
+      "id": 4,
+      "rule": "fogBelow",
+      "condition": "fog",
+      "from": 0.5,
+      "to": 0.55,
+      "why": "Most of the bugs fog missed came out of regions sitting just above the line, at 52% to 57% coverage.",
+      "decision": "passed",
+      "failed": [],
+      "before": {
+        "train": {
+          "hit": 6,
+          "false_alarm": 1,
+          "miss": 4,
+          "unwarned": 0,
+          "calm": 193,
+          "no_reading": 0,
+          "pending": 60,
+          "correct": 199,
+          "wrong": 5
+        },
+        "holdout": {
+          "hit": 3,
+          "false_alarm": 1,
+          "miss": 0,
+          "unwarned": 0,
+          "calm": 44,
+          "no_reading": 0,
+          "pending": 0,
+          "correct": 47,
+          "wrong": 1
+        },
+        "all": {
+          "hit": 9,
+          "false_alarm": 2,
+          "miss": 4,
+          "unwarned": 0,
+          "calm": 237,
+          "no_reading": 0,
+          "pending": 60,
+          "correct": 246,
+          "wrong": 6
+        }
+      },
+      "after": {
+        "train": {
+          "hit": 10,
+          "false_alarm": 1,
+          "miss": 2,
+          "unwarned": 0,
+          "calm": 191,
+          "no_reading": 0,
+          "pending": 60,
+          "correct": 201,
+          "wrong": 3
+        },
+        "holdout": {
+          "hit": 3,
+          "false_alarm": 1,
+          "miss": 0,
+          "unwarned": 0,
+          "calm": 44,
+          "no_reading": 0,
+          "pending": 0,
+          "correct": 47,
+          "wrong": 1
+        },
+        "all": {
+          "hit": 13,
+          "false_alarm": 2,
+          "miss": 2,
+          "unwarned": 0,
+          "calm": 235,
+          "no_reading": 0,
+          "pending": 60,
+          "correct": 248,
+          "wrong": 4
+        }
+      },
+      "trainWeeks": 17,
+      "holdoutWeeks": 4,
+      "regionCount": 12
+    }
+  ]
+}

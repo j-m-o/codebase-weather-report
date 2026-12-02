@@ -1,0 +1,167 @@
+{
+  "note": "Fictional. Each event is tagged with every condition whose came-true rule it meets.",
+  "events": [
+    {
+      "id": "EV-01",
+      "region": "checkout",
+      "at": "2026-07-01T14:00:00Z",
+      "conditions": [
+        "heat"
+      ],
+      "summary": "Checkout outage after the promotions release",
+      "ref": "outcomes/checkout/2026-06-29"
+    },
+    {
+      "id": "EV-02",
+      "region": "search",
+      "at": "2026-07-30T14:00:00Z",
+      "conditions": [
+        "heat"
+      ],
+      "summary": "Search results timed out under the new ranking",
+      "ref": "outcomes/search/2026-07-27"
+    },
+    {
+      "id": "EV-03",
+      "region": "payments",
+      "at": "2026-08-21T14:00:00Z",
+      "conditions": [
+        "heat",
+        "fog"
+      ],
+      "summary": "The escaped refund bug that charged partial refunds twice",
+      "ref": "outcomes/payments/2026-08-17"
+    },
+    {
+      "id": "EV-04",
+      "region": "recommend",
+      "at": "2026-09-02T14:00:00Z",
+      "conditions": [
+        "heat"
+      ],
+      "summary": "Recommendations served stale stock",
+      "ref": "outcomes/recommend/2026-08-31"
+    },
+    {
+      "id": "EV-05",
+      "region": "cart",
+      "at": "2026-10-01T14:00:00Z",
+      "conditions": [
+        "heat"
+      ],
+      "summary": "Cart totals dropped discounts",
+      "ref": "outcomes/cart/2026-09-28"
+    },
+    {
+      "id": "EV-06",
+      "region": "catalog",
+      "at": "2026-10-09T14:00:00Z",
+      "conditions": [
+        "heat"
+      ],
+      "summary": "Catalog images failed to load",
+      "ref": "outcomes/catalog/2026-10-05"
+    },
+    {
+      "id": "EV-07",
+      "region": "checkout",
+      "at": "2026-11-04T14:00:00Z",
+      "conditions": [
+        "heat"
+      ],
+      "summary": "INC-06: card payments declined",
+      "ref": "outcomes/checkout/2026-11-02"
+    },
+    {
+      "id": "EV-08",
+      "region": "checkout",
+      "at": "2026-11-12T14:00:00Z",
+      "conditions": [
+        "heat"
+      ],
+      "summary": "INC-07: checkout errors after deploy",
+      "ref": "outcomes/checkout/2026-11-09"
+    },
+    {
+      "id": "EV-09",
+      "region": "payments",
+      "at": "2026-10-02T14:00:00Z",
+      "conditions": [
+        "fog"
+      ],
+      "summary": "The escaped bug that rounded refund currency wrongly",
+      "ref": "outcomes/payments/2026-09-28"
+    },
+    {
+      "id": "EV-10",
+      "region": "accounts",
+      "at": "2026-08-05T14:00:00Z",
+      "conditions": [
+        "fog"
+      ],
+      "summary": "The escaped bug that expired password reset emails early",
+      "ref": "outcomes/accounts/2026-08-03"
+    },
+    {
+      "id": "EV-11",
+      "region": "accounts",
+      "at": "2026-09-03T14:00:00Z",
+      "conditions": [
+        "fog"
+      ],
+      "summary": "The escaped bug that duplicated saved addresses",
+      "ref": "outcomes/accounts/2026-08-31"
+    },
+    {
+      "id": "EV-12",
+      "region": "cart",
+      "at": "2026-07-10T14:00:00Z",
+      "conditions": [
+        "fog"
+      ],
+      "summary": "The escaped bug that let the quantity field accept negatives",
+      "ref": "outcomes/cart/2026-07-06"
+    },
+    {
+      "id": "EV-13",
+      "region": "shipping",
+      "at": "2026-06-24T14:00:00Z",
+      "conditions": [
+        "fog"
+      ],
+      "summary": "The escaped bug that put delivery estimates a day off",
+      "ref": "outcomes/shipping/2026-06-22"
+    },
+    {
+      "id": "EV-14",
+      "region": "api-gateway",
+      "at": "2026-07-02T14:00:00Z",
+      "conditions": [
+        "snow",
+        "heat"
+      ],
+      "summary": "Gateway routing broke on its first change in months",
+      "ref": "outcomes/api-gateway/2026-06-29"
+    },
+    {
+      "id": "EV-15",
+      "region": "notifications",
+      "at": "2026-07-31T14:00:00Z",
+      "conditions": [
+        "snow"
+      ],
+      "summary": "Notification templates broke after the thaw",
+      "ref": "outcomes/notifications/2026-07-27"
+    },
+    {
+      "id": "EV-16",
+      "region": "inventory",
+      "at": "2026-06-17T14:00:00Z",
+      "conditions": [
+        "snow"
+      ],
+      "summary": "Stock sync broke on the first change after a long freeze",
+      "ref": "outcomes/inventory/2026-06-15"
+    }
+  ]
+}

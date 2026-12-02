@@ -62,6 +62,27 @@ A native GitHub Action (JavaScript, no container) maps the changed files to regi
 
 Copy [`examples/weather-pr.yml`](examples/weather-pr.yml) into `.github/workflows/`. It needs `pull-requests: write`. Pull requests from forks get a read-only token, so their forecast goes to the job summary instead, and the workflow never uses `pull_request_target`. The Action only ever edits a comment its own bot wrote.
 
+## Did the weather come true?
+
+A forecast that is never checked is still guessing. Calibration replays the forecast over past weeks, each read exactly as the weekly report would have read it then, and checks every heat, fog, snow and wind warning against the trouble that followed.
+
+<p align="center"><img src="docs/calibration/verification.png" width="860" alt="Did the weather come true: heat wave too noisy at 6 of 14, fog too quiet with 4 escaped bugs missed, snow trusted at 3 of 4, wind still learning, and a track record for each region"></p>
+
+Then the forecast recalibrates itself, the safe way. An AI proposes rule changes from the weeks it is allowed to see. The rules replay every region and week and judge each proposal: fog is a guardian and may never miss more, four recent weeks stay hidden from the proposer, nothing that was read right may be read wrong, and there must be a real gain. Only a human promotes a passing change into a new rules file, and a hash-chained ledger records why.
+
+<p align="center"><img src="docs/calibration/recalibration.png" width="860" alt="Four proposals judged: raising the heat surge line and the fog line pass and await a human; lowering the fog line is refused for blinding the guardian; warning on snow sooner is caught by the hidden weeks"></p>
+
+```bash
+npm run calibrate
+```
+
+In the bundled 26 weeks, two proposals pass and two are refused:
+
+- **Lower the fog line to 40%.** Fewer warnings, but it would have stayed silent before the escaped refund bug in payments. A guardian may never miss more to look tidier.
+- **Warn about snow after 75 days.** Better on every week the proposer could see. The four hidden weeks show it fits the past, not the future.
+
+Storm and rain are not graded: they report what is happening, not what will. Heat, snow and wind are graded only on their warnings, because incidents have many causes. Each region also gets a track record, so the weekly report (and WREL) can say "Heat warnings here came true 2 of 3 times." Full rules in [references/calibration.md](skills/codebase-weather/references/calibration.md). Pre-rendered pages in [`docs/calibration/`](docs/calibration/verification.md).
+
 ## As an agent skill
 
 `skills/codebase-weather/` is a standard `SKILL.md` skill. Build the upload zip with `npm run package`. An agent with GitHub, CI, coverage, incident and package connectors gathers the raw numbers, the engine decides the weather and a person decides what to do about it. The agent definition is in [`agents/codebase-weather.md`](agents/codebase-weather.md).
@@ -82,15 +103,17 @@ The rest of this series is standard-library Python. This one is TypeScript on pu
 | `src/collect.ts` | Churn and last commits from git history |
 | `src/render.ts` / `src/icons.ts` | The honeycomb map page, the markdown comment and the weather icons |
 | `src/action.ts` | The GitHub Action: the only file that talks to the network, and only to the GitHub API |
+| `src/calibrate.ts` / `src/calibrate-render.ts` | Calibration: replay, grading, verdicts, track records, the guarded retune loop, the ledger and promotion, and their pages |
 | `src/cli.ts` | The command line |
 | `skills/codebase-weather/scripts/` | The compiled JavaScript the skill and the Action run |
-| `test/` | 31 tests: every rule, the trend, the contract, a real git repository built on the fly and the Action against a stand-in GitHub API |
+| `test/` | 59 tests: every rule, the trend, the contract, a real git repository built on the fly, the Action against a stand-in GitHub API, and calibration's grading, guards, ledger and promotion |
 
 ## Roadmap
 
-- **v1.1** More collectors: test results from [GitHub Actions](https://github.com/features/actions) and [mabl](https://www.mabl.com), coverage from lcov and Cobertura, incidents from your incident tool, outdated dependencies from `npm outdated`.
-- **v1.2** A weekly forecast posted to [Slack](https://slack.com), and the map as a GitHub Pages site that updates on every merge.
-- **v2** WREL Weather: Clyde from [Release Radio](https://github.com/j-m-o/release-radio) reads the forecast on the air while the map lights up the region he is talking about. Bug Migration Forecast with the Bug Bestiary. Release City Weather.
+- **v1.1** (this release) Did the weather come true: calibration, track records and the guarded retune loop.
+- **v1.2** More collectors: test results from [GitHub Actions](https://github.com/features/actions) and [mabl](https://www.mabl.com), coverage from lcov and Cobertura, incidents from your incident tool, outdated dependencies from `npm outdated`.
+- **v1.3** A weekly forecast posted to [Slack](https://slack.com), a history collector for calibration, and the map as a GitHub Pages site that updates on every merge.
+- **v2** Bug Migration Forecast with the Bug Bestiary, and Release City Weather. (WREL Weather, where Clyde reads this forecast on the air, shipped as [its own repo](https://github.com/j-m-o/wrel-weather).)
 
 ## Related
 

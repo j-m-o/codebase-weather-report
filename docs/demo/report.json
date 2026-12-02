@@ -751,5 +751,6 @@
   "review": {
     "status": "pending_human_review",
     "note": "Every reading comes from a fixed rule over the evidence listed with it."
-  }
+  },
+  "rulesVersion": "1.0"
 }

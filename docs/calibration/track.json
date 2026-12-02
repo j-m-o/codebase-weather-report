@@ -1,0 +1,78 @@
+{
+  "search": {
+    "heat": {
+      "hit": 1,
+      "warned": 2
+    }
+  },
+  "catalog": {
+    "heat": {
+      "hit": 0,
+      "warned": 1
+    }
+  },
+  "cart": {
+    "heat": {
+      "hit": 1,
+      "warned": 2
+    }
+  },
+  "checkout": {
+    "heat": {
+      "hit": 2,
+      "warned": 3
+    }
+  },
+  "payments": {
+    "heat": {
+      "hit": 1,
+      "warned": 1
+    },
+    "fog": {
+      "hit": 9,
+      "warned": 11
+    }
+  },
+  "accounts": {
+    "heat": {
+      "hit": 0,
+      "warned": 1
+    }
+  },
+  "inventory": {
+    "heat": {
+      "hit": 0,
+      "warned": 1
+    }
+  },
+  "recommend": {
+    "heat": {
+      "hit": 1,
+      "warned": 2
+    }
+  },
+  "shipping": {
+    "heat": {
+      "hit": 0,
+      "warned": 1
+    }
+  },
+  "notifications": {
+    "snow": {
+      "hit": 1,
+      "warned": 1
+    }
+  },
+  "api-gateway": {
+    "snow": {
+      "hit": 2,
+      "warned": 2
+    }
+  },
+  "admin": {
+    "snow": {
+      "hit": 0,
+      "warned": 1
+    }
+  }
+}
