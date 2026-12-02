@@ -10,6 +10,8 @@ A weather map of your codebase. Every region gets one of eight conditions by fix
   <img src="docs/weather.png" width="860" alt="The Codebase Weather Report: a honeycomb map of twelve regions with weather icons, and a storm warning panel for checkout showing 92 degrees, 18% humidity, 58% visibility, 2 mph wind and four weeks worsening">
 </p>
 
+<p align="center"><b><a href="https://j-m-o.github.io/codebase-weather-report/demo/weather.html">Open the live map</a></b> and select any region to read its forecast</p>
+
 ## Why this exists
 
 Every engineering org has a dashboard that answers "where is the risk?" with forty charts and a legend. Everyone can read a weather map. A storm over checkout needs no onboarding, and neither does fog over the service with 41% coverage.
